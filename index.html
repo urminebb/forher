@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#fff8f5">
+  <title>Habibti Wajoudti 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rose: #e8a0a0;
+      --rose-dark: #c77b7b;
+      --blush: #f5d0d0;
+      --cream: #fff8f5;
+      --gold: #d4a574;
+      --text: #4a3c3c;
+      --shadow: rgba(200, 120, 120, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
+      -webkit-font-smoothing: antialiased;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    .hearts-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart-float {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0.15;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .heart-float:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .heart-float:nth-child(2) { left: 25%; animation-delay: 2s; }
+    .heart-float:nth-child(3) { left: 40%; animation-delay: 4s; }
+    .heart-float:nth-child(4) { left: 60%; animation-delay: 1s; }
+    .heart-float:nth-child(5) { left: 75%; animation-delay: 3s; }
+    .heart-float:nth-child(6) { left: 90%; animation-delay: 5s; }
+    .heart-float:nth-child(7) { left: 15%; top: 40%; animation-delay: 6s; }
+    .heart-float:nth-child(8) { left: 85%; top: 60%; animation-delay: 2.5s; }
+    .heart-float:nth-child(9) { left: 50%; top: 80%; animation-delay: 4.5s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.15; }
+      50% { transform: translateY(-20px) scale(1.1) rotate(5deg); opacity: 0.25; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      padding-left: max(1.5rem, env(safe-area-inset-left));
+      padding-right: max(1.5rem, env(safe-area-inset-right));
+    }
+
+    /* Password gate */
+    .login-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      padding-top: max(2rem, env(safe-area-inset-top));
+      padding-bottom: max(2rem, env(safe-area-inset-bottom));
+      padding-left: max(1.5rem, env(safe-area-inset-left));
+      padding-right: max(1.5rem, env(safe-area-inset-right));
+      background: var(--cream);
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
+      min-height: 100dvh;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .login-wrap.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .login-wrap .login-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color: var(--rose-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .login-wrap .login-sub {
+      font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    .login-wrap .password-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      max-width: 320px;
+      width: 100%;
+    }
+
+    .login-wrap input {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 16px;
+      font-size: max(16px, 1.1rem);
+      padding: 0.9rem 1.2rem;
+      min-height: 48px;
+      border: 2px solid var(--blush);
+      border-radius: 50px;
+      background: white;
+      color: var(--text);
+      width: 100%;
+      text-align: center;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+    }
+
+    .login-wrap input::placeholder {
+      color: var(--rose);
+      opacity: 0.7;
+    }
+
+    .login-wrap input:focus {
+      outline: none;
+      border-color: var(--rose-dark);
+      box-shadow: 0 0 0 4px var(--shadow);
+    }
+
+    .login-wrap input.shake {
+      animation: shake 0.5s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-8px); }
+      80% { transform: translateX(8px); }
+    }
+
+    .login-wrap .btn-enter {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 0.85rem 2rem;
+      min-height: 48px;
+      min-width: 120px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 10px 30px var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .login-wrap .btn-enter:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 35px var(--shadow);
+    }
+
+    .login-wrap .kick-msg {
+      margin-top: 1rem;
+      font-size: 1rem;
+      color: var(--rose-dark);
+      font-weight: 500;
+      min-height: 1.5em;
+    }
+
+    .login-wrap .kick-msg.show {
+      animation: fadeIn 0.3s ease;
+    }
+
+    .main-wrap {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .main-wrap.show {
+      display: flex;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .question-wrap {
+      animation: fadeIn 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .question-wrap.hide {
+      animation: fadeOut 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0; transform: scale(0.98); }
+    }
+
+    .question-wrap h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-weight: 600;
+      color: var(--rose-dark);
+      margin-bottom: 2.5rem;
+      line-height: 1.3;
+      max-width: 500px;
+    }
+
+    .buttons-wrap {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0.75rem;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      min-height: 120px;
+    }
+
+    .btn-yes {
+      font-family: 'Quicksand', sans-serif;
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+      font-weight: 600;
+      padding: 1rem 2.5rem;
+      min-height: 48px;
+      min-width: 100px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 10px 30px var(--shadow);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.08);
+      box-shadow: 0 15px 40px var(--shadow);
+    }
+
+    .btn-yes:active {
+      transform: scale(0.98);
+    }
+
+    .btn-no {
+      font-family: 'Quicksand', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 500;
+      padding: 0.75rem 1.8rem;
+      min-height: 48px;
+      min-width: 80px;
+      border: 2px solid var(--rose);
+      border-radius: 50px;
+      background: white;
+      color: var(--rose-dark);
+      cursor: pointer;
+      transition: transform 0.18s ease-out, box-shadow 0.2s ease;
+      position: relative;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .btn-no:hover {
+      background: var(--blush);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Success screen (hidden by default) */
+    .success-wrap {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    .success-wrap.show {
+      display: flex;
+      animation: successIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes successIn {
+      from { opacity: 0; transform: scale(0.92) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .success-wrap .love-msg {
+      background: linear-gradient(135deg, rgba(255,248,245,0.95) 0%, rgba(245,208,208,0.4) 100%);
+      padding: 2rem 2.5rem;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px var(--shadow);
+      border: 1px solid rgba(232, 160, 160, 0.3);
+      max-width: 420px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.7;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--text);
+      animation: msgIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+    }
+
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .success-hearts {
+      font-size: 3rem;
+      letter-spacing: 0.6rem;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    .success-hearts span {
+      display: inline-block;
+      animation: heartPop 0.5s ease-out backwards;
+    }
+
+    .success-hearts span:nth-child(1) { animation-delay: 0.4s; }
+    .success-hearts span:nth-child(2) { animation-delay: 0.5s; }
+    .success-hearts span:nth-child(3) { animation-delay: 0.6s; }
+    .success-hearts span:nth-child(4) { animation-delay: 0.7s; }
+    .success-hearts span:nth-child(5) { animation-delay: 0.8s; }
+
+    @keyframes heartPop {
+      from { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.2); }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.08); opacity: 0.95; }
+    }
+
+    /* Floating hearts burst (JS-created) */
+    .heart-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      font-size: 1.8rem;
+    }
+
+    @media (max-width: 600px) {
+      .buttons-wrap { min-height: 100px; gap: 0.6rem; }
+      .question-wrap h1 { margin-bottom: 2rem; font-size: clamp(1.5rem, 6vw, 2.2rem); }
+      .success-wrap .love-msg { padding: 1.5rem 1.25rem; font-size: 1rem; max-width: 90%; }
+      .container { padding: 1.25rem 1rem; }
+      .login-wrap {
+        padding: 1.5rem 1rem;
+        padding-top: max(1.5rem, env(safe-area-inset-top));
+        padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+      }
+      .login-wrap .login-title { font-size: clamp(1.35rem, 5vw, 1.9rem); }
+      .login-wrap .login-sub { font-size: 1rem; margin-bottom: 1.5rem; }
+      .login-wrap .password-box { gap: 0.85rem; max-width: 100%; }
+      .login-wrap input { padding: 0.85rem 1rem; }
+    }
+
+    @supports (padding: max(0px)) {
+      .container {
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" aria-hidden="true">
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+  </div>
+
+  <div class="login-wrap" id="loginWrap">
+    <p class="login-title">This is only for someone special 💕</p>
+    <p class="login-sub">What's the secret word?</p>
+    <div class="password-box">
+      <input type="password" id="passwordInput" placeholder="Type the password..." autocomplete="off" />
+      <button type="button" class="btn-enter" id="btnEnter">Enter</button>
+      <p class="kick-msg" id="kickMsg"></p>
+    </div>
+  </div>
+
+  <div class="main-wrap" id="mainWrap">
+    <div class="container">
+      <div class="question-wrap" id="questionWrap">
+        <h1>Are you Habibti Wajoudti?</h1>
+        <div class="buttons-wrap" id="buttonsWrap">
+          <button type="button" class="btn-yes" id="btnYes">Yes</button>
+          <button type="button" class="btn-no" id="btnNo">No</button>
+        </div>
+      </div>
+
+      <div class="success-wrap" id="successWrap">
+        <p class="love-msg">I love u so much rou7ii w nmouttt 3likk ❤️😘 ya 3omriii n7ebekkkk barchaaa ❤️❤️</p>
+        <div class="success-hearts"><span>♥</span><span> </span><span>♥</span><span> </span><span>♥</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Change this to whatever secret word you want her to use (e.g. her name, "habibti", "wajoud")
+    const PASSWORD = 'wajoudti';
+
+    const loginWrap = document.getElementById('loginWrap');
+    const mainWrap = document.getElementById('mainWrap');
+    const passwordInput = document.getElementById('passwordInput');
+    const btnEnter = document.getElementById('btnEnter');
+    const kickMsg = document.getElementById('kickMsg');
+
+    const btnYes = document.getElementById('btnYes');
+    const btnNo = document.getElementById('btnNo');
+    const questionWrap = document.getElementById('questionWrap');
+    const successWrap = document.getElementById('successWrap');
+    const buttonsWrap = document.getElementById('buttonsWrap');
+
+    let unlocked = false;
+
+    function tryUnlock() {
+      const value = (passwordInput.value || '').trim().toLowerCase();
+      if (value === PASSWORD.toLowerCase()) {
+        kickMsg.textContent = '';
+        kickMsg.classList.remove('show');
+        loginWrap.classList.add('hide');
+        setTimeout(function() {
+          mainWrap.classList.add('show');
+          unlocked = true;
+          startNoButtonLoop();
+        }, 400);
+      } else {
+        kickMsg.textContent = 'Wrong! Bye bye 👋 This is only for my Habibti!';
+        kickMsg.classList.add('show');
+        passwordInput.classList.add('shake');
+        passwordInput.value = '';
+        passwordInput.focus();
+        setTimeout(function() { passwordInput.classList.remove('shake'); }, 500);
+      }
+    }
+
+    btnEnter.addEventListener('click', tryUnlock);
+    passwordInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') tryUnlock();
+    });
+
+    function startNoButtonLoop() {
+      requestAnimationFrame(runNoButton);
+    }
+
+    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    const DANGER_RADIUS = isTouch ? 120 : 100;
+    const LERP_ESCAPE = 0.09;
+    const LERP_RETURN = 0.07;
+    const ESCAPE_SPEED = isTouch ? 7 : 6;
+    const MAX_OFFSET_DESKTOP = 280;
+
+    let mouseX = -9999;
+    let mouseY = -9999;
+    let offsetX = 0;
+    let offsetY = 0;
+    let rafId = null;
+
+    function getPointerPosition(e) {
+      if (e.touches && e.touches.length) {
+        mouseX = e.touches[0].clientX;
+        mouseY = e.touches[0].clientY;
+      } else if (e.changedTouches && e.changedTouches.length) {
+        mouseX = e.changedTouches[0].clientX;
+        mouseY = e.changedTouches[0].clientY;
+      } else {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      }
+    }
+
+    function getMaxOffset() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (isTouch && (w < 768 || h < 768)) {
+        return Math.min(MAX_OFFSET_DESKTOP, w * 0.55, h * 0.45);
+      }
+      return MAX_OFFSET_DESKTOP;
+    }
+
+    function runNoButton() {
+      const rect = btnNo.getBoundingClientRect();
+      const noCenterX = rect.left + rect.width / 2;
+      const noCenterY = rect.top + rect.height / 2;
+      const dx = noCenterX - mouseX;
+      const dy = noCenterY - mouseY;
+      const distance = Math.hypot(dx, dy);
+
+      if (distance < DANGER_RADIUS && distance > 2) {
+        const norm = distance || 1;
+        offsetX += (dx / norm) * ESCAPE_SPEED;
+        offsetY += (dy / norm) * ESCAPE_SPEED;
+      } else {
+        offsetX += (0 - offsetX) * LERP_RETURN;
+        offsetY += (0 - offsetY) * LERP_RETURN;
+      }
+
+      const maxOff = getMaxOffset();
+      const currentDist = Math.hypot(offsetX, offsetY);
+      if (currentDist > maxOff) {
+        const scale = maxOff / currentDist;
+        offsetX *= scale;
+        offsetY *= scale;
+      }
+
+      btnNo.style.transform = 'translate(' + offsetX + 'px, ' + offsetY + 'px)';
+
+      rafId = requestAnimationFrame(runNoButton);
+    }
+
+    document.addEventListener('mousemove', getPointerPosition);
+    document.addEventListener('touchstart', getPointerPosition, { passive: true });
+    document.addEventListener('touchmove', getPointerPosition, { passive: true });
+
+    if (!unlocked) {
+      passwordInput.focus();
+    } else {
+      requestAnimationFrame(runNoButton);
+    }
+
+    function createHeartBurst(x, y) {
+      const count = 14;
+      const chars = ['♥', '❤️', '💕'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'heart-burst';
+        el.textContent = chars[i % chars.length];
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        const angle = (i / count) * Math.PI * 2 + Math.random() * 0.5;
+        const dist = 80 + Math.random() * 100;
+        const tx = Math.cos(angle) * dist;
+        const ty = Math.sin(angle) * dist - 60;
+        el.style.color = ['#e8a0a0', '#c77b7b', '#d4a574'][i % 3];
+        el.animate([
+          { opacity: 0.95, transform: 'translate(0, 0) scale(0.5)' },
+          { opacity: 0, transform: 'translate(' + tx + 'px, ' + ty + 'px) scale(1.2)' }
+        ], { duration: 2000, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+        document.body.appendChild(el);
+        setTimeout(function() { el.remove(); }, 2100);
+      }
+    }
+
+    btnYes.addEventListener('click', function(e) {
+      const x = e.clientX != null ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : window.innerWidth / 2);
+      const y = e.clientY != null ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : window.innerHeight / 2);
+      createHeartBurst(x, y);
+      questionWrap.classList.add('hide');
+      if (rafId) cancelAnimationFrame(rafId);
+      setTimeout(function() {
+        successWrap.classList.add('show');
+      }, 350);
+    });
+
+    btnNo.addEventListener('click', function(e) {
+      e.preventDefault();
+      btnNo.textContent = ['Maybe later?', 'Nope!', 'Try Yes 😏', 'Run run run'][Math.floor(Math.random() * 4)];
+    });
+  </script>
+</body>
+</html>
